@@ -1,0 +1,39 @@
+import random
+import time
+
+class Creature:
+    def __init__(self, name, hp, attack, speed):
+        self.name = name
+        self.hp = hp
+        self.max_hp = hp
+        self.attack_power = attack
+        self.speed = speed
+
+    def attack(self, opponent):
+        damage = random.randint(self.attack_power - 5, self.attack_power + 5)
+        opponent.hp -= damage
+        print(f"{self.name} attacks {opponent.name} for {damage} damage!")
+        if opponent.hp < 0: opponent.hp = 0
+
+# Initialize creatures
+player = Creature("Pikachu", 100, 25, 90)
+enemy = Creature("Charmander", 100, 22, 85)
+
+print(f"A wild {enemy.name} appeared!\n")
+
+# Battle Loop
+while player.hp > 0 and enemy.hp > 0:
+    print(f"{player.name}: {player.hp} HP | {enemy.name}: {enemy.hp} HP")
+    
+    # Simple turn order based on speed
+    choice = input("Enter 'a' to attack: ").lower()
+    if choice == 'a':
+        player.attack(enemy)
+        if enemy.hp <= 0:
+            print(f"Enemy {enemy.name} fainted! You win!")
+            break
+        
+        time.sleep(1) # Dramatic pause
+        enemy.attack(player)
+        if player.hp <= 0:
+            print(f"Your {player.name} fainted! Game Over.")
